@@ -90,7 +90,7 @@ body {
 .profile-btn {
   background: rgba(255,255,255,0.22);
   border: 1.5px solid rgba(255,255,255,0.45);
-  color: #ffffff;
+  color: #fff;
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -103,10 +103,8 @@ body {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.profile-btn svg {
-  width: 22px;
-  height: 22px;
-  fill: #ffffff;
+.profile-btn span {
+  filter: brightness(0) invert(1);
   pointer-events: none;
 }
 
@@ -553,7 +551,6 @@ body {
 </head>
 <body>
 
-<!-- Top Purple Header -->
 <div class="top-header">
   <div class="header-row">
     <div class="brand-box">
@@ -565,13 +562,123 @@ body {
     </div>
 
     <div class="header-icons">
-      <!-- Profile Dropdown (Cart & Wishlist) -->
       <div class="profile-dropdown-container">
-        <button type="button" class="profile-btn" id="profileBtn" aria-label="Profile">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-          </svg>
-        </button>
+        <button type="button" class="profile-btn" id="profileBtn"><span>👤</span></button>
         <div class="profile-menu" id="profileMenu">
           <a href="javascript:void(0)" id="menuCartBtn">🛒 Cart <span id="cart-count" class="cart-badge">0</span></a>
-          <a href="javascript:void(0)" id="menuWishBtn">❤️ Favorites <span id="wish-count" class="wish-
+          <a href="javascript:void(0)" id="menuWishBtn">❤️ Favorites <span id="wish-count" class="wish-badge">0</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <span class="s-icon-left">🔍</span>
+    <input id="q" class="search" placeholder="Search products..." oninput="render()">
+    <button type="button" class="s-btn-right" onclick="render()">🔍</button>
+  </div>
+</div>
+
+<div class="hero-carousel-wrap">
+  <div class="hero-carousel" id="heroCarousel">
+    <div class="hero-slide promo-slide">
+      <div class="promo-left">
+        <h2 class="promo-title">Shop Smart <span>Save More!</span></h2>
+        <p class="promo-sub">Best Deals • Big Savings<br>Only at <b>SmartDeal Store</b></p>
+        <button type="button" class="promo-btn" onclick="document.getElementById('products-sec').scrollIntoView({behavior:'smooth'})">
+          Shop Now ➜
+        </button>
+      </div>
+      <div class="promo-right">🛒🏷️</div>
+    </div>
+
+    <div class="hero-slide video-slide">
+      <video id="bannerVideo" class="video-banner" loop muted playsinline controls preload="metadata">
+        <source src="lv-0-20260823115552_qNJcJmRS.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <div class="carousel-dots">
+    <span class="c-dot active" id="dot0"></span>
+    <span class="c-dot" id="dot1"></span>
+  </div>
+</div>
+
+<div id="products-sec" class="section-header">
+  <h3 class="section-title">Available Products</h3>
+  <button type="button" class="view-all-btn" onclick="$('q').value=''; render();">View All ➜</button>
+</div>
+
+<div id="grid" class="grid"></div>
+
+<div class="bottom-nav">
+  <div class="nav-item" id="navHomeBtn">
+    <span class="nav-icon">🏠</span>
+    <span>Home</span>
+  </div>
+</div>
+
+<div id="wishModal" class="modal">
+  <button type="button" class="back" onclick="closeWish()">← Back</button>
+  <div class="body"><h2>Saved Products ❤️</h2><div id="wish-items"></div></div>
+</div>
+
+<div id="detail" class="modal">
+  <button type="button" class="back" onclick="closeD()">← Back</button>
+  <img id="mi" class="mainimg">
+  <div id="thumbs" class="thumbs"></div>
+  <div class="body">
+    <div class="detail-header">
+      <div>
+        <h1 id="dn" style="font-size:20px;margin:0 0 5px 0"></h1>
+        <div id="dp" class="price" style="font-size:20px"></div>
+      </div>
+      <button type="button" class="btn-share-icon" onclick="shareProduct()">📤 Share</button>
+    </div>
+
+    <div id="flavor-container" style="display:none;margin-top:12px">
+      <h4 style="margin:0 0 5px">Select Flavor: <span id="selected-flavor-txt" style="color:var(--primary)"></span></h4>
+      <div id="flavor-options" class="option-box"></div>
+    </div>
+
+    <div id="size-container" style="display:none;margin-top:12px">
+      <h4 style="margin:0 0 5px" id="size-label">Select Size:</h4>
+      <div id="size-options" class="option-box"></div>
+    </div>
+
+    <div class="detail-action-btns">
+      <button type="button" id="btn-toggle-cart" class="btn-cart-toggle" onclick="toggleCartCurrent()">ADD TO CART</button>
+      <button type="button" class="btn-buy-now" onclick="orderSingleForm()">BUY NOW</button>
+    </div>
+
+    <p id="dd" style="white-space:pre-line;color:#444"></p>
+    <h3>Product Highlights</h3>
+    <p id="df" style="white-space:pre-line;color:#555"></p>
+    <h3>Delivery Information</h3>
+    <p id="dv" style="white-space:pre-line;color:#555"></p>
+  </div>
+</div>
+
+<div id="cartModal" class="modal">
+  <button type="button" class="back" onclick="closeCart()">← Back</button>
+  <div class="body">
+    <h2>Shopping Cart 🛒</h2>
+    <div id="cart-items"></div>
+    <div id="cart-summary" style="margin-top:15px;font-size:18px;font-weight:bold"></div>
+    <button type="button" id="cart-checkout-btn" class="buy-btn-full" onclick="orderCartForm()" style="display:none">PROCEED TO CHECKOUT</button>
+  </div>
+</div>
+
+<div id="form" class="form">
+  <button type="button" class="back" onclick="closeF()">← Back</button>
+  <h2>Delivery Details</h2>
+  <div id="order-summary-box" style="background:#fff;padding:12px;border-radius:14px;margin-bottom:12px;border:1px solid #ede9fe"></div>
+  <input id="cn" placeholder="Customer Name *">
+  <input id="ph" placeholder="Mobile Number *">
+  <input id="house" placeholder="House / Building *">
+  <input id="area" placeholder="Road / Area / Colony *">
+  <input id="pin" placeholder="Pincode *">
+  <input id="city" placeholder="City *">
+  <input id="state" placeholder="State *">
+  <p><b>Payment: Cash on Delivery (COD)</b></p>
