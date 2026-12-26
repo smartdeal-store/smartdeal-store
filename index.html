@@ -1,631 +1,233 @@
-<!doctype html>
-<html lang="hi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartDeal Store</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Wild Horizon — 3D Survival</title>
 <style>
-:root {
-  --primary: #5b09c7;
-  --primary-dark: #430596;
-  --primary-light: #f3e8ff;
-  --accent-yellow: #ffd600;
-  --bg-page: #f5f3fa;
-}
-body {
-  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-  margin: 0;
-  background: var(--bg-page);
-  padding-bottom: 85px;
-  color: #1a1a1a;
-}
-
-/* Top Purple Gradient Header */
-.top-header {
-  background: linear-gradient(135deg, #4b00b5 0%, #6d14e0 55%, #8a2be2 100%);
-  padding: 14px 16px 20px 16px;
-  border-bottom-left-radius: 24px;
-  border-bottom-right-radius: 24px;
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(91, 9, 199, 0.25);
-  position: sticky;
-  top: 0;
-  z-index: 40;
-}
-.header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.brand-box {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.brand-logo {
-  background: #fff;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  font-weight: 900;
-  color: #e91e63;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-}
-.brand-text {
-  line-height: 1.1;
-}
-.brand-title {
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: -0.3px;
-}
-.brand-title span {
-  color: var(--accent-yellow);
-}
-.brand-sub {
-  font-size: 13px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  opacity: 0.95;
-}
-.brand-sub::before, .brand-sub::after {
-  content: "";
-  height: 1.5px;
-  width: 18px;
-  background: rgba(255,255,255,0.6);
-  display: inline-block;
-}
-
-.header-icons {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.share-top-btn {
-  background: rgba(255,255,255,0.22);
-  border: 1.5px solid rgba(255,255,255,0.45);
-  color: #fff;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Pill Search Bar */
-.search-wrap {
-  margin-top: 14px;
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-.search-wrap .s-icon-left {
-  position: absolute;
-  left: 15px;
-  color: #666;
-  font-size: 16px;
-  pointer-events: none;
-}
-.search {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px 48px 12px 42px;
-  border: none;
-  border-radius: 99px;
-  font-size: 14px;
-  background: #fff;
-  color: #222;
-  outline: none;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-}
-.s-btn-right {
-  position: absolute;
-  right: 5px;
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-/* Swipeable Combined Banner & Video Carousel */
-.hero-carousel-wrap {
-  position: relative;
-  margin: 14px 0 4px 0;
-}
-.hero-carousel {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  gap: 12px;
-  padding: 0 15px 8px 15px;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.hero-carousel::-webkit-scrollbar { display: none; }
-.hero-slide {
-  flex: 0 0 100%;
-  scroll-snap-align: center;
-  border-radius: 20px;
-  overflow: hidden;
-  height: 190px;
-  box-sizing: border-box;
-  box-shadow: 0 6px 18px rgba(92, 15, 214, 0.22);
-}
-.promo-slide {
-  background: linear-gradient(125deg, #5c0fd6 0%, #8629ff 60%, #a55eea 100%);
-  padding: 18px;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.promo-left { z-index: 2; max-width: 64%; }
-.promo-title { font-size: 21px; font-weight: 900; line-height: 1.15; margin: 0 0 8px 0; }
-.promo-title span { color: var(--accent-yellow); display: block; font-style: italic; }
-.promo-sub { font-size: 12px; line-height: 1.4; margin: 0 0 12px 0; color: #f3e8ff; }
-.promo-sub b { color: var(--accent-yellow); }
-.promo-btn {
-  background: var(--accent-yellow);
-  color: #1a1a1a;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 99px;
-  font-weight: 800;
-  font-size: 13px;
-  cursor: pointer;
-}
-.promo-right { font-size: 58px; }
-.video-slide { background: #000; }
-.video-banner { width: 100%; height: 100%; object-fit: cover; display: block; }
-.carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
-.c-dot { width: 7px; height: 7px; border-radius: 50%; background: #d1c4e9; transition: all 0.25s; }
-.c-dot.active { width: 18px; border-radius: 99px; background: var(--primary); }
-
-/* Section Header */
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 15px 6px 15px;
-}
-.section-title {
-  font-size: 18px;
-  font-weight: 800;
-  color: #18181b;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-}
-.section-title::before {
-  content: "";
-  width: 5px;
-  height: 20px;
-  background: var(--primary);
-  border-radius: 4px;
-  display: inline-block;
-}
-.view-all-btn {
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* Product Grid & Cards */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  padding: 8px 15px 15px 15px;
-  min-height: 200px;
-}
-.card {
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  border: 1px solid #ede9fe;
-}
-.card-img-wrap {
-  position: relative;
-  background: #f8f7fc;
-  padding: 8px;
-  cursor: pointer;
-}
-.card img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  border-radius: 10px;
-  display: block;
-}
-.card-tag {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  background: var(--primary);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 99px;
-}
-.info {
-  padding: 10px 10px 6px 10px;
-  cursor: pointer;
-}
-.prod-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: #1f2937;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-height: 1.3;
-}
-.price {
-  font-size: 16px;
-  font-weight: 900;
-  margin-top: 5px;
-  color: var(--primary);
-}
-.old {
-  text-decoration: line-through;
-  color: #9ca3af;
-  font-size: 12px;
-  font-weight: 600;
-  margin-left: 4px;
-}
-.platform-text {
-  margin-top: 4px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #555;
-}
-.card-btns {
-  padding: 4px 10px 10px 10px;
-}
-.btn-buy {
-  width: 100%;
-  padding: 9px 10px;
-  background: var(--primary);
-  color: #fff;
-  border: 0;
-  border-radius: 99px;
-  font-weight: 700;
-  cursor: pointer;
-  font-size: 12px;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-}
-.btn-buy:active { background: var(--primary-dark); }
-
-/* Bottom Navigation Bar */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #fff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 8px 0;
-  box-shadow: 0 -3px 15px rgba(0,0,0,0.08);
-  border-top-left-radius: 18px;
-  border-top-right-radius: 18px;
-  z-index: 50;
-}
-.nav-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--primary);
-  cursor: pointer;
-  padding: 2px 30px;
-}
-
-/* Floating Support Button */
-.support-float {
-  position: fixed;
-  bottom: 72px;
-  right: 16px;
-  background: #25d366;
-  color: #fff;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  z-index: 90;
-  cursor: pointer;
-  font-size: 24px;
-  border: none;
-}
-
-/* Modals */
-.modal { display: none; position: fixed; inset: 0; background: #fff; z-index: 200; overflow: auto; }
-.back { padding: 10px 15px; border: 0; background: #f3e8ff; color: var(--primary); font-size: 15px; font-weight: 800; margin: 12px; border-radius: 99px; cursor: pointer; }
-.mainimg { width: 100%; height: 320px; object-fit: contain; background: #fafafa; display: block; }
-.body { padding: 15px; }
-.detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.btn-share-icon { background: #007bff; color: #fff; border: none; padding: 10px 14px; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 13px; white-space: nowrap; }
-.buy-btn-full { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: 0; border-radius: 99px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 14px; text-decoration: none; display: block; text-align: center; box-sizing: border-box; }
-.empty { text-align: center; padding: 50px 20px; color: #777; grid-column: span 2; }
+:root{--glass:rgba(8,18,17,.76);--line:rgba(255,255,255,.2);--mint:#bfe8cb}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b1b;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Arial;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+#ui{position:fixed;inset:0;pointer-events:none}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:13px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0003}
+#topbar{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#logo{padding:9px 12px}#logo b{font-size:14px;letter-spacing:1px}#logo small{display:block;color:var(--mint);font-size:9px;letter-spacing:1.5px}
+#stats{padding:8px 10px;font-size:11px;line-height:1.65;min-width:145px}
+#hint{position:absolute;top:88px;left:10px;max-width:210px;padding:8px 10px;font-size:10px;color:#e3eee7}
+#toast{position:absolute;top:22%;left:50%;transform:translateX(-50%);padding:9px 14px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s}
+#leftControls{position:absolute;left:18px;bottom:22px;pointer-events:auto}
+#stickBase{width:124px;height:124px;border-radius:50%;background:#0b1a19a8;border:2px solid #ffffff55;position:relative;touch-action:none}
+#stick{position:absolute;width:48px;height:48px;left:36px;top:36px;border-radius:50%;background:#e8f4ebd9;box-shadow:0 3px 12px #0007}
+#rightHint{position:absolute;right:12px;bottom:172px;font-size:9px;padding:6px 8px;color:#e8f3eb;background:#07131199;border-radius:9px}
+#buttons{position:absolute;right:12px;bottom:18px;display:grid;grid-template-columns:repeat(2,minmax(68px,82px));gap:8px;pointer-events:auto}
+button{color:white;background:rgba(12,31,25,.9);border:1px solid #ffffff55;border-radius:12px;min-height:46px;padding:8px 6px;font-weight:750;font-size:11px;box-shadow:0 3px 12px #0005;touch-action:manipulation}
+button:active{background:#3b7956}
+#modal{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,90vw);padding:14px;pointer-events:auto}
+#modal h3{margin:0 0 9px;font-size:16px}#modal p{font-size:12px;line-height:1.55;color:#e1eee6;margin:7px 0}
+#modal button{margin-top:6px;width:100%}
+#footer{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);font-size:9px;color:#e4eee5;text-shadow:0 1px 4px #000;white-space:nowrap}
+@media(min-width:760px){#stickBase{width:140px;height:140px}#stick{left:44px;top:44px}#buttons{grid-template-columns:repeat(2,92px)}button{font-size:12px}}
 </style>
 </head>
 <body>
-
-<div class="top-header">
-  <div class="header-row">
-    <div class="brand-box">
-      <div class="brand-logo">🛍️</div>
-      <div class="brand-text">
-        <div class="brand-title">Smart<span>Deal</span></div>
-        <div class="brand-sub">Store</div>
-      </div>
-    </div>
-
-    <div class="header-icons">
-      <button type="button" class="share-top-btn" id="headerShareBtn" title="Share Website" aria-label="Share Website">🔗</button>
-    </div>
-  </div>
-
-  <div class="search-wrap">
-    <span class="s-icon-left">🔍</span>
-    <input id="q" class="search" placeholder="Search products..." oninput="render()">
-    <button type="button" class="s-btn-right" onclick="render()">🔍</button>
-  </div>
+<div id="game"></div>
+<div id="ui">
+ <div id="topbar">
+  <div id="logo" class="panel"><b>🌿 WILD HORIZON</b><small>3D SURVIVAL • EARLY ACCESS</small></div>
+  <div id="stats" class="panel">❤️ <span id="hp">100</span> &nbsp; 🍖 <span id="food">100</span><br>🪵 <span id="wood">0</span> &nbsp; 🪨 <span id="stone">0</span><br>🐾 <span id="pets">0</span> companions</div>
+ </div>
+ <div id="hint" class="panel">Explore the wilderness. Move with the left joystick and drag the right side to rotate your view. Get close to an object and press ACTION.</div>
+ <div id="toast" class="panel"></div>
+ <div id="leftControls"><div id="stickBase"><div id="stick"></div></div></div>
+ <div id="rightHint">DRAG TO LOOK</div>
+ <div id="buttons">
+  <button id="act">✋ ACTION</button><button id="craft">🔨 CRAFT</button>
+  <button id="eat">🍓 EAT</button><button id="bag">🎒 BAG</button>
+ </div>
+ <div id="modal" class="panel"><button id="close" style="float:right;width:auto;min-height:30px;margin:0">✕</button><h3 id="modalTitle">Backpack</h3><div id="modalBody"></div></div>
+ <div id="footer">Explore • Collect • Capture • Craft • Survive</div>
 </div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-<div class="hero-carousel-wrap">
-  <div class="hero-carousel" id="heroCarousel">
-    <div class="hero-slide promo-slide">
-      <div class="promo-left">
-        <h2 class="promo-title">Shop Smart <span>Save More!</span></h2>
-        <p class="promo-sub">Best Deals • Big Savings<br>Only at <b>SmartDeal Store</b></p>
-        <button type="button" class="promo-btn" onclick="document.getElementById('products-sec').scrollIntoView({behavior:'smooth'})">Shop Now ➜</button>
-      </div>
-      <div class="promo-right">🛒🏷️</div>
-    </div>
-    <div class="hero-slide video-slide">
-      <video id="bannerVideo" class="video-banner" loop muted playsinline controls preload="metadata">
-        <source src="lv-0-20260823115552_qNJcJmRS.mp4" type="video/mp4">
-      </video>
-    </div>
-  </div>
-  <div class="carousel-dots">
-    <span class="c-dot active" id="dot0"></span>
-    <span class="c-dot" id="dot1"></span>
-  </div>
-</div>
+const mount=document.querySelector('#game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9ac4c7);
+scene.fog=new THREE.Fog(0x9ac4c7,42,155);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,260);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.1;
+mount.appendChild(renderer.domElement);
 
-<div id="products-sec" class="section-header">
-  <h3 class="section-title">Available Products</h3>
-  <button type="button" class="view-all-btn" onclick="$('q').value=''; render();">View All ➜</button>
-</div>
+scene.add(new THREE.HemisphereLight(0xd9f1ff,0x425b35,1.9));
+const sun=new THREE.DirectionalLight(0xffe7bd,2.0);sun.position.set(-45,75,30);scene.add(sun);
+const fill=new THREE.DirectionalLight(0x9fc7ff,.35);fill.position.set(40,20,-50);scene.add(fill);
 
-<div id="grid" class="grid"></div>
+const material=(color,roughness=1,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const mats={
+ grass:material(0x587d43),grass2:material(0x668c4d),trunk:material(0x65452e),
+ leaf:material(0x285b38),leaf2:material(0x397548),rock:material(0x7b8580),
+ water: new THREE.MeshStandardMaterial({color:0x3298aa,roughness:.25,metalness:.08,transparent:true,opacity:.88}),
+ wood:material(0x8b6038),player:material(0x315b7c),skin:material(0xd3a27e),
+ pack:material(0x75502f),petGold:material(0xd49a43),petBlue:material(0x79aaa9),
+ petPurple:material(0x9c7cbd),dark:material(0x1b211c)
+};
 
-<div class="bottom-nav">
-  <div class="nav-item" id="navHomeBtn">
-    <span>🏠</span>
-    <span>Home</span>
-  </div>
-</div>
+// Ground and gentle hills
+const groundGeo=new THREE.PlaneGeometry(240,240,60,60);
+const pos=groundGeo.attributes.position;
+for(let i=0;i<pos.count;i++){
+ const x=pos.getX(i),y=pos.getY(i);
+ pos.setZ(i,Math.sin(x*.045)*.55+Math.cos(y*.052)*.45+Math.sin((x+y)*.025)*.35);
+}
+groundGeo.computeVertexNormals();
+const ground=new THREE.Mesh(groundGeo,mats.grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.18;scene.add(ground);
 
-<div id="detail" class="modal">
-  <button type="button" class="back" onclick="closeD()">← Back</button>
-  <img id="mi" class="mainimg" alt="">
-  <div class="body">
-    <div class="detail-header">
-      <div>
-        <h1 id="dn" style="font-size:20px;margin:0 0 6px 0"></h1>
-        <div id="dp" class="price" style="font-size:20px"></div>
-        <div id="dplatform" class="platform-text" style="font-size:13px;margin-top:6px"></div>
-      </div>
-      <button type="button" class="btn-share-icon" onclick="shareProduct()">📤 Share</button>
-    </div>
-    <a id="dbuy" class="buy-btn-full" href="#" target="_blank" rel="noopener noreferrer">Buy Now</a>
-  </div>
-</div>
-
-<button type="button" class="support-float" id="supportFloatBtn" title="Customer Support">📞</button>
-
-<div id="supportModal" class="modal">
-  <button type="button" class="back" onclick="closeSupport()">← Back</button>
-  <div class="body">
-    <h2>Customer Support 🎧</h2>
-    <p style="color:#555;font-size:14px">Kisi bhi help ya deal query ke liye WhatsApp par message karein:</p>
-    <a class="buy-btn-full" style="background:#25d366" href="https://wa.me/9779703618936?text=Hello%20SmartDeal%20Store%2C%20mujhe%20help%20chahiye!" target="_blank" rel="noopener noreferrer">💬 Contact Us on WhatsApp</a>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-function $(id) { return document.getElementById(id); }
-
-const SUPABASE_URL = 'https://qxringdbdxebqousnlmz.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_N4GOiWc3mKq_QYHOP2uG-A_CtqVFu3A';
-const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-var ps = [], cur = null;
-
-function pauseVideo() { var v = $('bannerVideo'); if (v && !v.paused) v.pause(); }
-function playVideo() { var v = $('bannerVideo'); if (v && v.paused) v.play().catch(function(){}); }
-
-function goHome() {
-  closeD();
-  closeSupport();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+// Distant mountains
+for(let i=0;i<13;i++){
+ const a=(i/13)*Math.PI*2,r=105;
+ const m=new THREE.Mesh(new THREE.ConeGeometry(THREE.MathUtils.randFloat(13,23),THREE.MathUtils.randFloat(24,43),7),material(i%2?0x667e70:0x728a7d));
+ m.position.set(Math.cos(a)*r,10,Math.sin(a)*r);scene.add(m);
 }
 
-function openSupport() {
-  pauseVideo();
-  $('supportModal').style.display = 'block';
+// River ribbon
+const river=new THREE.Mesh(new THREE.PlaneGeometry(15,250),mats.water);
+river.rotation.x=-Math.PI/2;river.position.set(39,-.02,0);scene.add(river);
+const bankMat=material(0x9b9565);
+for(const x of [30.5,47.5]){const bank=new THREE.Mesh(new THREE.PlaneGeometry(2.2,250),bankMat);bank.rotation.x=-Math.PI/2;bank.position.set(x,-.1,0);scene.add(bank);}
+
+// World objects
+const resources=[],wildCreatures=[];
+function makeTree(x,z,s){
+ const g=new THREE.Group();
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2*s,.34*s,2.8*s,7),mats.trunk);trunk.position.y=1.4*s;g.add(trunk);
+ const crown=new THREE.Mesh(new THREE.ConeGeometry(1.65*s,3.6*s,7),Math.random()>.5?mats.leaf:mats.leaf2);crown.position.y=3.6*s;g.add(crown);
+ const crown2=new THREE.Mesh(new THREE.SphereGeometry(.95*s,7,6),mats.leaf2);crown2.position.set(.5*s,3.1*s,.2*s);g.add(crown2);
+ g.position.set(x,0,z);scene.add(g);resources.push({type:'tree',x,z,mesh:g,r:1.1*s});
 }
-function closeSupport() { $('supportModal').style.display = 'none'; }
-
-function normalizeProduct(row) {
-  var rawImg = row.image_url || (Array.isArray(row.im) ? row.im[0] : row.im) || '';
-  if (typeof rawImg === 'string' && rawImg.trim().startsWith('[')) {
-    try { rawImg = JSON.parse(rawImg)[0] || ''; } catch (e) {}
-  }
-  return {
-    id: row.id,
-    name: row.name || row.n || 'Product',
-    price: row.price ?? row.p ?? '',
-    original_price: row.original_price ?? row.m ?? '',
-    image_url: rawImg,
-    platform: row.platform || 'Store',
-    product_url: row.product_url || '#'
-  };
+function makeRock(x,z,s){
+ const mesh=new THREE.Mesh(new THREE.DodecahedronGeometry(.85*s,1),mats.rock);mesh.scale.set(1.25,.78,1);mesh.position.set(x,.5*s,z);scene.add(mesh);resources.push({type:'rock',x,z,mesh,r:.9*s});
 }
-
-async function fetchProductsFromSupabase() {
-  $('grid').innerHTML = '<div class="empty">Loading products... ⏳</div>';
-  const { data, error } = await _supabase.from('products').select('*');
-  if (error) {
-    $('grid').innerHTML = '<div class="empty">Error loading products!</div>';
-    return;
-  }
-  ps = (data || []).map(normalizeProduct);
-  render();
-
-  var sharedId = new URLSearchParams(window.location.search).get('product');
-  if (sharedId) openD(sharedId);
+for(let i=0;i<155;i++){
+ const x=THREE.MathUtils.randFloatSpread(205),z=THREE.MathUtils.randFloatSpread(205);
+ if(Math.hypot(x,z)<13||Math.abs(x-39)<12)continue;
+ makeTree(x,z,THREE.MathUtils.randFloat(.65,1.35));
+}
+for(let i=0;i<70;i++){
+ const x=THREE.MathUtils.randFloatSpread(190),z=THREE.MathUtils.randFloatSpread(190);
+ if(Math.hypot(x,z)<10||Math.abs(x-39)<12)continue;
+ makeRock(x,z,THREE.MathUtils.randFloat(.5,1.2));
 }
 
-function render() {
-  var gridEl = $('grid');
-  if (!gridEl) return;
-  var q = $('q') ? $('q').value.toLowerCase().trim() : '';
-  var html = '';
-
-  for (var i = 0; i < ps.length; i++) {
-    var x = ps[i];
-    var hay = (x.name + ' ' + x.platform).toLowerCase();
-    if (q === '' || hay.indexOf(q) !== -1) {
-      var oldHtml = x.original_price ? ' <span class="old">₹' + x.original_price + '</span>' : '';
-      html += '<div class="card">'
-        + '<div class="card-img-wrap" onclick="openD(\'' + x.id + '\')">'
-        + '<span class="card-tag">' + x.platform + '</span>'
-        + '<img src="' + x.image_url + '" alt="' + x.name + '">'
-        + '</div>'
-        + '<div class="info" onclick="openD(\'' + x.id + '\')">'
-        + '<div class="prod-name">' + x.name + '</div>'
-        + '<div class="price">₹' + x.price + oldHtml + '</div>'
-        + '<div class="platform-text">Platform: ' + x.platform + '</div>'
-        + '</div>'
-        + '<div class="card-btns">'
-        + '<a class="btn-buy" href="' + x.product_url + '" target="_blank" rel="noopener noreferrer">Buy on ' + x.platform + ' ➜</a>'
-        + '</div>'
-        + '</div>';
-    }
-  }
-
-  gridEl.innerHTML = html || '<div class="empty">No products found</div>';
+// Small plants and glowing flowers
+for(let i=0;i<90;i++){
+ const x=THREE.MathUtils.randFloatSpread(180),z=THREE.MathUtils.randFloatSpread(180);
+ const flower=new THREE.Mesh(new THREE.SphereGeometry(.13,6,5),material(i%2?0xe8d68b:0xd98e9e));
+ flower.position.set(x,.24,z);scene.add(flower);
 }
 
-function openD(id) {
-  pauseVideo();
-  cur = ps.find(function(item) { return String(item.id) === String(id); });
-  if (!cur) return;
+// Player character
+const player=new THREE.Group();
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.4,.82,4,8),mats.player);torso.position.y=1.05;player.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.31,12,10),mats.skin);head.position.y=1.82;player.add(head);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.32,10,8),mats.dark);hair.scale.set(1,.48,1);hair.position.set(0,2.02,0);player.add(hair);
+const backpack=new THREE.Mesh(new THREE.BoxGeometry(.48,.58,.25),mats.pack);backpack.position.set(0,1.12,-.38);player.add(backpack);
+const legMat=material(0x303d49);
+for(const x of [-.19,.19]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.12,.14,.58,7),legMat);leg.position.set(x,.34,0);player.add(leg);}
+player.position.set(0,0,0);scene.add(player);
 
-  $('detail').style.display = 'block';
-  $('mi').src = cur.image_url;
-  $('mi').alt = cur.name;
-  $('dn').textContent = cur.name;
-  $('dp').innerHTML = '₹' + cur.price + (cur.original_price ? ' <span class="old">₹' + cur.original_price + '</span>' : '');
-  $('dplatform').textContent = 'Platform: ' + cur.platform;
-  $('dbuy').href = cur.product_url;
-  $('dbuy').textContent = 'Buy on ' + cur.platform + ' ➜';
+// Creature models
+function createCreature(x,z,type=0){
+ const g=new THREE.Group(),fur=[mats.petGold,mats.petBlue,mats.petPurple][type%3];
+ const body=new THREE.Mesh(new THREE.SphereGeometry(.62,14,12),fur);body.scale.set(1.15,.78,1.35);body.position.y=.68;g.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.4,12,10),fur);head.position.set(0,1.12,.72);g.add(head);
+ const earMat=material(type===1?0x477b7a:0x986334);
+ for(const sx of [-1,1]){const ear=new THREE.Mesh(new THREE.ConeGeometry(.14,.43,6),earMat);ear.position.set(sx*.24,1.5,.7);g.add(ear);}
+ const eyeMat=material(0x171b19);
+ for(const sx of [-1,1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),eyeMat);eye.position.set(sx*.15,1.2,1.07);g.add(eye);}
+ const tail=new THREE.Mesh(new THREE.ConeGeometry(.16,.7,7),fur);tail.rotation.x=Math.PI/2;tail.position.set(0,.8,-.82);g.add(tail);
+ g.position.set(x,0,z);scene.add(g);return g;
 }
-function closeD() { $('detail').style.display = 'none'; }
-
-async function shareProduct() {
-  if (!cur) return;
-  var url = window.location.origin + window.location.pathname + '?product=' + encodeURIComponent(cur.id);
-  if (navigator.share) {
-    try { await navigator.share({ title: cur.name, text: cur.name + ' - ₹' + cur.price + ' (' + cur.platform + ')', url: url }); return; } catch (e) {}
-  }
-  copyLink(url);
+for(let i=0;i<12;i++){
+ const x=THREE.MathUtils.randFloatSpread(160),z=THREE.MathUtils.randFloatSpread(160);
+ if(Math.hypot(x,z)<15)continue;
+ const p=createCreature(x,z,i%3);wildCreatures.push({mesh:p,captured:false,type:i%3,phase:Math.random()*6});
 }
+const captured=[];
 
-function shareWebsite() {
-  var url = window.location.origin + window.location.pathname;
-  if (navigator.share) {
-    try { navigator.share({ title: document.title, url: url }); return; } catch (e) {}
-  }
-  copyLink(url);
+// Mobile and keyboard controls
+let moveX=0,moveY=0,camYaw=0,camPitch=.22,lookPointer=null,lastLookX=0,lastLookY=0;
+const base=document.querySelector('#stickBase'),stick=document.querySelector('#stick');
+let joyPointer=null;
+base.addEventListener('pointerdown',e=>{joyPointer=e.pointerId;base.setPointerCapture(joyPointer);updateJoy(e);});
+base.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)updateJoy(e);});
+function updateJoy(e){const r=base.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),l=Math.hypot(dx,dy),max=43;if(l>max){dx*=max/l;dy*=max/l;}moveX=dx/max;moveY=dy/max;stick.style.transform=`translate(${dx}px,${dy}px)`;}
+function stopJoy(e){if(e.pointerId===joyPointer){joyPointer=null;moveX=moveY=0;stick.style.transform='translate(0,0)';}}
+base.addEventListener('pointerup',stopJoy);base.addEventListener('pointercancel',stopJoy);
+renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.4){lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;renderer.domElement.setPointerCapture(lookPointer);}});
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerId===lookPointer){camYaw-=(e.clientX-lastLookX)*.006;camPitch=THREE.MathUtils.clamp(camPitch+(e.clientY-lastLookY)*.003,-.05,.8);lastLookX=e.clientX;lastLookY=e.clientY;}});
+renderer.domElement.addEventListener('pointerup',e=>{if(e.pointerId===lookPointer)lookPointer=null;});
+const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+let wood=0,stone=0,food=100,health=100,dayTime=0,baseBuilt=false;
+const $=id=>document.getElementById(id);
+function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.opacity=0,2100);}
+function updateStats(){$('hp').textContent=Math.round(health);$('food').textContent=Math.round(food);$('wood').textContent=wood;$('stone').textContent=stone;$('pets').textContent=captured.length;}
+function nearestTarget(){let best=null,distance=4.8;for(const o of resources){if(o.gone)continue;const d=Math.hypot(player.position.x-o.x,player.position.z-o.z);if(d<distance){distance=d;best=o;}}
+ for(const p of wildCreatures){if(p.captured)continue;const d=player.position.distanceTo(p.mesh.position);if(d<distance){distance=d;best={type:'creature',creature:p};}}return best;}
+$('act').onclick=()=>{
+ const t=nearestTarget();if(!t){toast('Move closer to a tree, rock or wild creature.');return;}
+ if(t.type==='tree'){wood+=3;t.gone=true;scene.remove(t.mesh);toast('+3 wood collected');}
+ else if(t.type==='rock'){stone+=2;t.gone=true;scene.remove(t.mesh);toast('+2 stone collected');}
+ else if(t.type==='creature'){t.creature.captured=true;captured.push(t.creature);toast('Creature befriended! It will follow you.');}
+ updateStats();
+};
+$('craft').onclick=()=>{
+ if(wood>=8&&stone>=4&&!baseBuilt){
+  wood-=8;stone-=4;baseBuilt=true;
+  const platform=new THREE.Mesh(new THREE.BoxGeometry(5,.35,5),mats.wood);platform.position.set(player.position.x,.05,player.position.z);scene.add(platform);
+  const posts=material(0x63452d);
+  for(const x of [-2,2])for(const z of [-2,2]){const post=new THREE.Mesh(new THREE.BoxGeometry(.25,2.2,.25),posts);post.position.set(player.position.x+x,1.1,player.position.z+z);scene.add(post);}
+  toast('Starter shelter crafted!');updateStats();
+ }else if(baseBuilt)toast('You have already built your starter shelter.');
+ else toast('Shelter needs 8 wood and 4 stone.');
+};
+$('eat').onclick=()=>{if(food>=100){toast('Hunger is already full.');return;}food=Math.min(100,food+25);toast('You ate berries. Hunger restored.');updateStats();};
+function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').style.display='block';}
+$('bag').onclick=()=>openModal('🎒 Backpack',`<p>🪵 Wood: <b>${wood}</b></p><p>🪨 Stone: <b>${stone}</b></p><p>🍓 Food: <b>${Math.round(food)}</b></p><p>🐾 Companions: <b>${captured.length}</b></p><p>🏕️ Shelter: <b>${baseBuilt?'Built':'Not built'}</b></p><p style="color:#bfe8cb">Collect 8 wood and 4 stone to craft a starter shelter.</p>`);
+$('close').onclick=()=>$('modal').style.display='none';
+
+// Game loop
+const clock=new THREE.Clock();let hungerTimer=0;
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);dayTime+=dt;
+ let mx=moveX+(keys.d?1:0)-(keys.a?1:0),my=moveY+(keys.s?1:0)-(keys.w?1:0);
+ const mag=Math.hypot(mx,my);if(mag>1){mx/=mag;my/=mag;}
+ const forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw));
+ const right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));
+ const dir=forward.multiplyScalar(-my).add(right.multiplyScalar(mx));
+ if(dir.lengthSq()>.001){dir.normalize();player.position.addScaledVector(dir,dt*5.3);player.rotation.y=Math.atan2(dir.x,dir.z);}
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-108,108);player.position.z=THREE.MathUtils.clamp(player.position.z,-108,108);
+ captured.forEach((p,i)=>{const target=new THREE.Vector3(player.position.x+(i%2?1.8:-1.8),0,player.position.z+2.3+Math.floor(i/2)*1.5);p.mesh.position.lerp(target,Math.min(1,dt*2.5));p.mesh.lookAt(player.position.x,0,player.position.z);});
+ wildCreatures.forEach(p=>{if(!p.captured){p.mesh.position.y=.04+Math.sin(dayTime*2+p.phase)*.055;}});
+ const lookAt=new THREE.Vector3(player.position.x,1.25,player.position.z);
+ const offset=new THREE.Vector3(Math.sin(camYaw)*9,3.6+camPitch*5,Math.cos(camYaw)*9);
+ camera.position.lerp(lookAt.clone().add(offset),Math.min(1,dt*5));camera.lookAt(lookAt);
+ hungerTimer+=dt;if(hungerTimer>12){food=Math.max(0,food-1);if(food===0)health=Math.max(0,health-1);updateStats();hungerTimer=0;}
+ // Soft day/night tint
+ const night=(Math.sin(dayTime*.025)+1)/2;
+ sun.intensity=1.15+night*.9;
+ scene.background.setHSL(.52,.24,.42+night*.25);
+ renderer.render(scene,camera);
 }
-
-function copyLink(url) {
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(url).then(function() { alert('Link copied! 📋'); });
-  } else {
-    window.prompt('Link copy karein:', url);
-  }
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-  fetchProductsFromSupabase();
-
-  var headerShareBtn = $('headerShareBtn');
-  if (headerShareBtn) headerShareBtn.addEventListener('click', function(e) { e.stopPropagation(); shareWebsite(); });
-
-  var supportFloatBtn = $('supportFloatBtn');
-  if (supportFloatBtn) supportFloatBtn.addEventListener('click', function(e) { e.stopPropagation(); openSupport(); });
-
-  var navHomeBtn = $('navHomeBtn');
-  if (navHomeBtn) navHomeBtn.addEventListener('click', goHome);
-
-  var carousel = $('heroCarousel');
-  if (carousel) {
-    carousel.addEventListener('scroll', function() {
-      var idx = Math.round(carousel.scrollLeft / carousel.clientWidth);
-      $('dot0').classList.toggle('active', idx === 0);
-      $('dot1').classList.toggle('active', idx === 1);
-      if (idx === 1) playVideo(); else pauseVideo();
-    });
-  }
-});
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+toast('Welcome to Wild Horizon! Find resources and creatures.');
 </script>
 </body>
 </html>
